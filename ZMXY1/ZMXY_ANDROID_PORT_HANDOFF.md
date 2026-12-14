@@ -14,7 +14,16 @@
 - 当前背包 SWF：`apk/assets/game/backpack_v2.swf`
 - 主 SWF SHA-256：`BC2527AE63CC7DA06D40BD6D0F17F5BC19BDB7924863A7E5216FA1E61343C423`
 - 背包 SWF SHA-256：`92DA39AC0D1BE4A0D2D1EEA1CA84EF61CDC83833569D7F4E2686C89DE14B2071`
-- 项目不是 Git 仓库。不要假设可以靠 `git checkout` 回滚。
+- Git 仓库根目录是工作区上一级 `C:\Users\puxif\Desktop\zmxy`；`ZMXY1` 是项目子目录。远程为 `git@github.com:LaysonShen/ZMXY2Android.git`。
+
+### 1.1 许可与第三方来源
+
+- 本项目原创移植代码采用 AGPL-3.0 + Commons Clause + 附加非商业条款，完整条款见仓库根目录 `LICENSE`。
+- 该许可禁止商业使用，并要求衍生作品和网络部署继续使用同一许可；项目属于 source-available，不是 OSI 开源软件。
+- Ruffle 0.8.0 Web 版来源：<https://github.com/ruffle-rs/ruffle>，上游许可为 MIT OR Apache-2.0。
+- FFDec 来源：<https://github.com/jindrapetrik/jpexs-decompiler>，上游许可为 GPL-3.0。
+- 原游戏《造梦西游 1》（七魔王篇 V1.6）来自 4399 小游戏平台；SWF、美术、音频、文字和商标权利归原权利人所有。
+- 完整第三方文件清单、许可副本和权利边界见仓库根目录 `THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
 
 最终安装包应同时保留版本化文件名和 `zmxy-offline.apk` 覆盖名。
 

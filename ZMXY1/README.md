@@ -5,6 +5,8 @@
 把 2011 年的 Flash 页游《造梦西游 1》（七魔王篇 V1.6）打包成一个**完全离线**的安卓安装包。
 游戏本体、Ruffle 运行时、触控层都在 APK 内，不联网、不依赖任何外部文件。
 
+> **许可与来源：** 本项目原创移植代码采用 AGPL-3.0 + Commons Clause + 附加非商业条款，属于 source-available，不是 OSI 开源软件。完整条款见仓库根目录 [`LICENSE`](../LICENSE)。Ruffle、FFDec、《造梦西游 1》原始 SWF/美术/音频及其他第三方内容的来源与权利说明见 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)。第三方内容不会被本项目许可证重新授权。
+
 - 安装包：`zmxy-offline.apk`（约 29.9 MB）
 - 包名：`com.zmxy.offline`
 - 最低 Android 8.0（API 26），目标 Android 14（API 34）

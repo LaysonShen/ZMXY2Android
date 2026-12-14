@@ -1,0 +1,114 @@
+ZMXY2ANDROID SOURCE-AVAILABLE LICENSE 1.0
+=========================================
+
+Copyright (C) 2026 ZMXY2Android contributors.
+
+This license applies only to original code, build scripts, documentation,
+patches and other material created for the ZMXY2Android port and expressly
+placed by its authors under this license. It does not relicense any third-party
+software, game, asset, trademark, or other material. See THIRD_PARTY_NOTICES.md.
+
+By using, copying, modifying, compiling, distributing, or making the Project
+available over a network, you accept this license.
+
+1. INCORPORATED AGPL TERMS
+
+The Project is licensed under the GNU Affero General Public License, version 3
+(AGPL-3.0), subject to the additional conditions below. A copy of AGPL-3.0 is
+included in LICENSES/AGPL-3.0.txt. If there is a conflict between AGPL-3.0 and
+the additional conditions in Sections 2 through 4, the additional conditions
+control to the maximum extent permitted by applicable law.
+
+2. STRONG COPYLEFT AND NETWORK SOURCE REQUIREMENT
+
+a. If you modify, adapt, combine, link, embed, distribute, or otherwise create a
+Derivative Work from the Project, the entire Derivative Work must be licensed,
+as a whole, under this exact license.
+
+b. If you distribute the Project or a Derivative Work in object or executable
+form, you must also provide the complete corresponding source code under this
+license, together with all build and installation scripts needed to reproduce
+the executable.
+
+c. If you make the Project or a Derivative Work available for interaction over
+a network, you must prominently offer every network user the complete
+corresponding source code of the version being used, under this license, at no
+charge and through a stable download mechanism.
+
+d. No additional or different license may be imposed on the Project or a
+Derivative Work. Third-party components that cannot lawfully be relicensed
+remain governed exclusively by their own licenses; this Section applies to the
+greatest extent legally possible to the original Project material and to any
+lawful combined work containing it.
+
+3. COMMONS CLAUSE LICENSE CONDITION 1.0
+
+The Software is provided to you by the Licensor under the License, as defined
+below, subject to the following condition.
+
+Without limiting other conditions in the License, the grant of rights under the
+License will not include, and the License does not grant to you, the right to
+Sell the Software.
+
+For purposes of the foregoing, "Sell" means practicing any or all of the rights
+granted to you under the License to provide to third parties, for a fee or other
+consideration (including without limitation fees for hosting or consulting or
+support services related to the Software), a product or service whose value
+derives, entirely or substantially, from the functionality of the Software. Any
+license notice or attribution required by the License must also include this
+Commons Clause License Condition notice.
+
+Software: ZMXY2Android
+License: GNU Affero General Public License version 3, as supplemented by this
+license
+Licensor: ZMXY2Android contributors
+
+4. ADDITIONAL NON-COMMERCIAL TERMS 1.0
+
+a. No Commercial Use is permitted. You may use, copy, modify, study, test, and
+distribute the Project only for non-commercial purposes.
+
+b. "Commercial Use" includes, without limitation:
+   i. sale, rental, licensing, paid download, paid distribution, or paid access;
+   ii. paid hosting, software-as-a-service, managed service, consulting, support,
+       integration, customization, installation, or maintenance;
+   iii. inclusion in a product, service, bundle, or platform offered for a fee or
+        other consideration;
+   iv. advertising-supported, subscription-supported, donation-supported, or
+       otherwise revenue-generating deployment;
+   v. internal use by a for-profit entity in its business operations;
+   vi. use to promote, market, or drive traffic to a commercial product or
+       service.
+
+c. Personal, educational, research, and other genuinely non-commercial use is
+permitted only if it complies with this license and with the rights and licenses
+of all third-party material.
+
+d. Any Commercial Use requires prior written authorization from the relevant
+rights holder. Permission from one contributor does not grant permission for
+third-party material owned by another person.
+
+5. THIRD-PARTY MATERIAL
+
+Third-party software, libraries, game files, artwork, audio, text, trademarks,
+and other assets remain under their own licenses and ownership. This license
+does not grant any right to them. If this license conflicts with a third-party
+license, the third-party license controls for that third-party material. You are
+responsible for obtaining all permissions required for distribution or use.
+
+6. NO WARRANTY AND LIMITATION OF LIABILITY
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS, CONTRIBUTORS, OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES,
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE,
+ARISING FROM, OUT OF, OR IN CONNECTION WITH THE PROJECT OR THE USE OR OTHER
+DEALINGS IN THE PROJECT.
+
+7. SEVERABILITY AND INTERPRETATION
+
+If any provision is held unenforceable, it shall be reformed only to the extent
+necessary to make it enforceable. If an additional restriction cannot be
+enforced, the remaining AGPL-3.0 terms continue in effect. This license is not
+legal advice; users are responsible for verifying their own compliance.

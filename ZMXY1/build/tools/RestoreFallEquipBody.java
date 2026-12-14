@@ -1,3 +1,8 @@
+/*
+ * Uses the FFDec / JPEXS Free Flash Decompiler API.
+ * Source: https://github.com/jindrapetrik/jpexs-decompiler (GPL-3.0).
+ * See THIRD_PARTY_NOTICES.md and LICENSES/FFDEC-GPL-3.0.txt.
+ */
 import com.jpexs.decompiler.flash.SWF;
 import com.jpexs.decompiler.flash.abc.ABC;
 import com.jpexs.decompiler.flash.abc.types.MethodBody;

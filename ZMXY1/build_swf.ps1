@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $java = 'C:\Program Files\Microsoft\jdk-17.0.21.103-hotspot\bin\java.exe'
+# FFDec / JPEXS Free Flash Decompiler: https://github.com/jindrapetrik/jpexs-decompiler (GPL-3.0).
 $jar  = 'C:\Users\puxif\Desktop\zmxy\ffdec\ffdec.jar'
 $pg   = 'C:\Users\puxif\Desktop\zmxy\flashlib\playerglobal.swc'
 $base = 'C:\Users\puxif\Desktop\zmxy'
