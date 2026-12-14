@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>造梦西游 · 离线版</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    overscroll-behavior: none;
+  }
+  #ruffle-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+  }
+  #ruffle-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: center center;
+    background: #000;
+  }
+  #ruffle-container ruffle-player {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #000;
+  }
+  #boot {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d8c58a;
+    font: 15px/1.6 sans-serif;
+    letter-spacing: 2px;
+    background: #000;
+    z-index: 10;
+    text-align: center;
+    padding: 0 24px;
+  }
+  #boot.hide { display: none; }
+</style>
+</head>
+<body>
+<div id="ruffle-container"><div id="ruffle-box"></div></div>
+<div id="boot">正在加载造梦西游 …</div>
+
+<script src="ruffle/ruffle.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var boot = document.getElementById("boot");
+  function setStatus(msg) {
+    console.log("[zmxy-status] " + msg);
+  }
+  window.addEventListener("error", function (e) {
+    console.error("JS错误: " + (e.message || e.type));
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    console.error("Promise错误: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
+  });
+
+  // ---- key injection bridge used by the Android activity -------------------
+  // Ruffle's web build turns a KeyboardEvent into a Flash key code from
+  // `key` + `location`; `code` only pairs keydown with keyup.
+  window.zmxyKey = function (type, key, code, location) {
+    try {
+      var el = document.getElementById("ruffle-container");
+      el.dispatchEvent(new KeyboardEvent(type, {
+        key: key,
+        code: code,
+        location: location,
+        bubbles: true,
+        cancelable: true
+      }));
+    } catch (e) {
+      /* ignore */
+    }
+  };
+
+  // ---- ruffle configuration ------------------------------------------------
+  var config = {
+    autoplay: "on",
+    warnOnUnsupportedContent: false,
+    logLevel: "error",
+    showSwfDownload: false,
+    contextMenu: "off",
+    splashScreen: false,
+    base: "game/",
+    menu: false,
+    allowFullscreen: false,
+    quality: "high",
+    scale: "showAll",
+    forceScale: true,
+    frameRate: null,
+    letterbox: "on",
+    wmode: "window",
+    publicPath: "ruffle/",
+    polyfills: true,
+    openUrlMode: "deny",
+    allowNetworking: "all",
+    gamepadButtonMapping: {},
+    backgroundExecutionMode: "main-thread",
+    maxExecutionDuration: 30,
+    preferredRenderer: null,
+    scrollingBehavior: "smart",
+    deviceFontRenderer: "canvas"
+  };
+
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = config;
+
+  window.zmxyDebug = function () {
+    try {
+      var p = document.getElementById("ruffle-player");
+      var c = p ? p.querySelector("canvas") : null;
+      var r = p ? p.getBoundingClientRect() : null;
+      return JSON.stringify({
+        inner: [window.innerWidth, window.innerHeight],
+        dpr: window.devicePixelRatio,
+        scroll: [window.scrollX, window.scrollY],
+        doc: [document.documentElement.clientWidth, document.documentElement.clientHeight],
+        player: p ? [p.clientWidth, p.clientHeight] : null,
+        rect: r ? [r.left, r.top, r.width, r.height] : null,
+        canvas: c ? [c.width, c.height, c.clientWidth, c.clientHeight] : null,
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+        htmlBg: getComputedStyle(document.documentElement).backgroundColor,
+        playerBg: p ? getComputedStyle(p).backgroundColor : null
+      });
+    } catch (e) {
+      return "debug error: " + e;
+    }
+  };
+
+  // Cap the canvas backing store. Ruffle sizes its canvas to the element times
+  // devicePixelRatio, which on a 1080x2400 phone is ~3.4M pixels; rendering that
+  // every frame starves the Android render thread and the main thread ANRs.
+  // Shrinking the box (and scaling it back up with a transform) keeps the
+  // backing store small while the picture still fills the screen.
+  var MAX_CANVAS_PIXELS = 1600000;
+  var box = document.getElementById("ruffle-box");
+  function fitBox() {
+    try {
+      var cw = window.innerWidth, ch = window.innerHeight;
+      var dpr = window.devicePixelRatio || 1;
+      var pixels = cw * dpr * ch * dpr;
+      var scale = 1;
+      if (pixels > MAX_CANVAS_PIXELS && pixels > 0) {
+        scale = Math.sqrt(MAX_CANVAS_PIXELS / pixels);
+      }
+      var w = Math.max(1, Math.round(cw * scale));
+      var h = Math.max(1, Math.round(ch * scale));
+      box.style.width = w + "px";
+      box.style.height = h + "px";
+      box.style.transform = "translate(-50%,-50%) scale(" + (cw / w) + "," + (ch / h) + ")";
+      console.log("[zmxy-fit] css=" + cw + "x" + ch + " dpr=" + dpr + " box=" + w + "x" + h + " scale=" + (cw / w).toFixed(3));
+    } catch (e) { console.log("[zmxy-fit] " + e); }
+  }
+  window.addEventListener("resize", fitBox);
+  window.addEventListener("orientationchange", function () { setTimeout(fitBox, 200); });
+
+  function fail(msg) {
+    boot.classList.remove("hide");
+    boot.textContent = msg;
+  }
+
+  function start() {
+    try {
+      fitBox();
+      var ruffle = window.RufflePlayer.newest();
+      var player = ruffle.createPlayer();
+      player.id = "ruffle-player";
+      document.getElementById("ruffle-box").appendChild(player);
+      setStatus("ruffle " + ruffle.version + " 已创建");
+      var p = player.load({ url: "game/main.swf" });
+      if (p && p.catch) {
+        p.catch(function (e) {
+          setStatus("加载失败: " + e);
+          fail("加载失败: " + e);
+        });
+      }
+      setTimeout(function () {
+        boot.classList.add("hide");
+        setStatus("SWF 已提交加载");
+      }, 2500);
+    } catch (e) {
+      setStatus("初始化失败: " + e);
+      fail("初始化失败: " + e);
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    setTimeout(start, 0);
+  } else {
+    document.addEventListener("DOMContentLoaded", start);
+  }
+})();
+</script>
+</body>
+</html>

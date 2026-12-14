@@ -1,0 +1,54 @@
+# OS/editor noise
+Thumbs.db
+.DS_Store
+
+# Large local test/runtime caches
+/avdhome/
+/emuhome/
+/node_modules/
+/pw-browsers/
+/pw-profile*/
+/npmcache/
+/ladata/
+/LocalLow/
+/tmp/
+/ruffle/
+
+# Root screenshots, logs and temporary dumps
+/*.png
+/*.jpg
+/*.jpeg
+/*.log
+/*.err
+/*.zip
+/*.swf
+/emu_*.err
+/emu_*.log
+/c2_err.txt
+/c2_out.txt
+/chrome_err.txt
+/chrome_out.txt
+/anr1.txt
+
+# Historical APK builds; keep only the current release artifacts below
+/*.apk
+!/zmxy-offline.apk
+!/zmxy-v1.0.13-map-autosave.apk
+
+# Build tree is mostly local verification artifacts
+/build/*
+!/build/final_main_scripts/
+!/build/final_main_scripts/**
+!/build/current_backpack_scripts/
+!/build/current_backpack_scripts/**
+!/build/tools/
+!/build/tools/**
+!/build/patch_drop_pcode/
+!/build/patch_drop_pcode/**
+!/build/main_map_autosave.swf
+!/build/backpack_sell_fix.swf
+
+# IDE/project-local state
+.idea/
+.vscode/
+*.iml
