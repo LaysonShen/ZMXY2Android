@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">造梦西游2</string>
+    <string name="btn_left">左</string>
+    <string name="btn_right">右</string>
+    <string name="btn_up">跳</string>
+    <string name="btn_down">下</string>
+    <string name="btn_atk">攻</string>
+    <string name="btn_skill">技</string>
+    <string name="btn_fabao">法宝</string>
+    <string name="btn_menu">菜单</string>
+    <string name="btn_bag">背包</string>
+    <string name="btn_skillwin">技能</string>
+    <string name="overlay_toggle">按键</string>
+</resources>

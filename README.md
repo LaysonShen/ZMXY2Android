@@ -1,9 +1,19 @@
 # ZMXY2Android
 
-本项目是《造梦西游 1》（七魔王篇 V1.6）浏览器 Flash 版本到 Android 离线 APK 的移植工程。项目主体位于 [`ZMXY1`](ZMXY1/)，安装、操作、构建和交接说明见：
+本项目包含《造梦西游》系列浏览器 Flash 版本到 Android 离线 APK 的移植工程：
+
+- [`ZMXY1`](ZMXY1/)：《造梦西游 1》（七魔王篇 V1.6），包名 `com.zmxy.offline`。
+- [`zmxy2`](zmxy2/)：《造梦西游 2：十殿阎罗篇》，包名 `com.zmxy2.offline`；含完整的 H（法宝）屏幕键与手柄 RT 映射、自动存档、一键出售、触摸进关修复、一念神魔开关、Boss 必掉装备与小怪灵魂掉落增益。成品为 `zmxy2/zmxy2-offline.apk`（版本化名 `zmxy2-v1.0.1-gameplay-sync.apk`）。
+
+当前 zmxy2 发布版本为 `1.0.1`（versionCode `2`），APK SHA-256：`D1A75D88C0F72019A61A29B0986AAAEF9509C86552E9E7770B1844D9620B78C4`；详细安装、按键、存档、构建与验证记录见 [`zmxy2/README.md`](zmxy2/README.md)。
+
+安装、操作、构建和交接说明见：
 
 - [`ZMXY1/README.md`](ZMXY1/README.md)
 - [`ZMXY1/ZMXY_ANDROID_PORT_HANDOFF.md`](ZMXY1/ZMXY_ANDROID_PORT_HANDOFF.md)
+- [`zmxy2/README.md`](zmxy2/README.md)
+- [`zmxy2/ZMXY2_ANDROID_PORT_HANDOFF.md`](zmxy2/ZMXY2_ANDROID_PORT_HANDOFF.md)
+- [`zmxy2/resources/github/lhl1_dream-maker-jtw2-offline/SOURCE.json`](zmxy2/resources/github/lhl1_dream-maker-jtw2-offline/SOURCE.json)
 
 ## 许可证状态
 

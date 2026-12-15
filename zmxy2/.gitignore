@@ -1,0 +1,5 @@
+# Local test/runtime caches
+/work/
+/avdhome/
+/build/apk-run-*/
+/build/zmxy2.apk.idsig

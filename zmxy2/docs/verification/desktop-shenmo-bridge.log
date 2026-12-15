@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "on": {
+    "ok": true,
+    "ack": "1"
+  },
+  "off": {
+    "ack": "0",
+    "getter": "0"
+  },
+  "errors": []
+}

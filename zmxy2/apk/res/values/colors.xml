@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="overlay_bg">#80000000</color>
+    <color name="overlay_btn">#66FFFFFF</color>
+    <color name="overlay_text">#FFFFFFFF</color>
+    <color name="overlay_active">#B3FFCC55</color>
+    <color name="overlay_fabao">#B38A521A</color>
+</resources>

@@ -1,0 +1,131 @@
+{
+  "source_repository": "https://github.com/lhl1/dream-maker-jtw2-offline",
+  "commit": "fed8182b829c1dc87fc45f57ca97e54e3ef5b762",
+  "downloaded_at": "2026-12-15T16:08:09+08:00",
+  "purpose": "《造梦西游2：十殿阎罗篇》离线 Flash 游戏核心与资源包；Android 端以 Data/_start_.swf 为原始基线经 FFDec 补丁构建 apk/assets/game/main.swf",
+  "base_swf": "Data/_start_.swf",
+  "base_swf_sha256": "83AF9460CA8D16364CD5811D3BCD8E3D4CFE64BA0EEC0295A7761107FA9A8AB6",
+  "rights_notice": "原始游戏、美术、音频、文字及商标权利归原权利人所有；本目录仅作个人学习、移植研究与离线保存，不构成对游戏资源的再授权或商业使用许可。",
+  "files": [
+    {
+      "name": "_start_.swf",
+      "size": 2287205,
+      "sha256": "83AF9460CA8D16364CD5811D3BCD8E3D4CFE64BA0EEC0295A7761107FA9A8AB6"
+    },
+    {
+      "name": "1_v6.swf",
+      "size": 1890981,
+      "sha256": "220D634940FE78499B42698B885D856F726A284554327459389F57ADAD9AF0E7"
+    },
+    {
+      "name": "1.swf",
+      "size": 1890981,
+      "sha256": "220D634940FE78499B42698B885D856F726A284554327459389F57ADAD9AF0E7"
+    },
+    {
+      "name": "10.swf",
+      "size": 3835129,
+      "sha256": "196F1375A3683D07BD2D9DF72C23B2A7CABB3E16BB8858D7B176DDEB3D22E6E8"
+    },
+    {
+      "name": "11.swf",
+      "size": 424302,
+      "sha256": "E02B1707313A129153C6F3F551110158E946E85EB346E92DE947740854E56A39"
+    },
+    {
+      "name": "2.swf",
+      "size": 2452962,
+      "sha256": "CC6C9ECEA917AADDB8451C332DF50B8B7789BC20623E17DA5A11D1145C321E6C"
+    },
+    {
+      "name": "3.swf",
+      "size": 3047585,
+      "sha256": "5F9995A68DB0532C1FBD0F48899088E46EE55E975C651DE421A172B179509861"
+    },
+    {
+      "name": "4.swf",
+      "size": 2096676,
+      "sha256": "2AEB96CE3D9C363AECB5D73A1629F7C52E2042918CC2A1A8CF0D73DA71B1196E"
+    },
+    {
+      "name": "5_v7.swf",
+      "size": 627186,
+      "sha256": "0B9ED2BACAB8499D0C9F49169F336A0669321B7AE5BEA5064791515D49AA06FD"
+    },
+    {
+      "name": "5.swf",
+      "size": 610011,
+      "sha256": "90BDA493E7FB330A88E30383D662A158E9E17E23775AECFFCEF2E3F78E40BDAC"
+    },
+    {
+      "name": "6.swf",
+      "size": 739683,
+      "sha256": "8424FAD26ED06662E252CC6C43D0A7FA6747443325A0A8DE6DA3FAA4A7DAE9E0"
+    },
+    {
+      "name": "7.swf",
+      "size": 1097001,
+      "sha256": "5007ECED45778CD88044F508D845EAC4814958F127121D052AC6A8E41F4672E1"
+    },
+    {
+      "name": "8.swf",
+      "size": 622571,
+      "sha256": "94163B806CE6C8B33DA104E5C3CBF1B864F430DA398526398121E5FA544B31D5"
+    },
+    {
+      "name": "9.swf",
+      "size": 502296,
+      "sha256": "134F1986CADAFC42C27546BF424FBE8774CDB9A97CB1D6ED02EB773E6D1C89C9"
+    },
+    {
+      "name": "backpack_v5.swf",
+      "size": 2524202,
+      "sha256": "EC41F6BA3918FB10467FD79CEBE11ED063441C591760BAB7935937D66613EEBC"
+    },
+    {
+      "name": "Common_v6.swf",
+      "size": 5325618,
+      "sha256": "7896296D5EB58D8ED6CD2BC57B8FAE4DDD70F96E21FF9BEAB1436D5E3A5472CF"
+    },
+    {
+      "name": "Common_v7.swf",
+      "size": 5378670,
+      "sha256": "C656124DB207635A4A83400830958C08400496D82F5ED4624E39F40A35C176AC"
+    },
+    {
+      "name": "Music.swf",
+      "size": 1026525,
+      "sha256": "4DD4617D519924E9155FA13291D0AEC6B0A12E44A52DC7E0421452FB2545A12F"
+    },
+    {
+      "name": "OtherMat_v10.swf",
+      "size": 3333451,
+      "sha256": "BFD34377E0A1E02EEA835AF2F05D5D177775739BBE6C4F7F7F3E40B37EC4BB8B"
+    },
+    {
+      "name": "Pig8.swf",
+      "size": 502918,
+      "sha256": "53DF049315954E14FF32327E4FC8E8FCC877CE93FDC96233E1E906074F2850BC"
+    },
+    {
+      "name": "Pig9.swf",
+      "size": 502147,
+      "sha256": "03FDD20741B35A5A8CDFDAD83E14E64A40E9DAD49A56B9C061C0A92E67C4A78B"
+    },
+    {
+      "name": "Role_v6.swf",
+      "size": 2524509,
+      "sha256": "4B65EA793425CE865D297D3AFFC5E8C1EBBD172609CC2E6858E037AAB0480A01"
+    },
+    {
+      "name": "v25928.swf",
+      "size": 2325796,
+      "sha256": "C5E3243D96A6B2602D1757570E6B3FAFFB5B4A4D1306F381D5E81EFF74D7A256"
+    },
+    {
+      "name": "zm2_core.swf",
+      "size": 2288645,
+      "sha256": "8784AE7F36B8E2714E5D4DAA4A5688BA93B3C6039163202E27D7D322E6BB743C"
+    }
+  ]
+}

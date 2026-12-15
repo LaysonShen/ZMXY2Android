@@ -1,0 +1,50 @@
+STATIC APK VERIFICATION
+APK: C:\Users\puxif\Desktop\zmxy\zmxy2\zmxy2-v1.0.1-gameplay-sync.apk
+SIZE: 53786954
+SHA256: D1A75D88C0F72019A61A29B0986AAAEF9509C86552E9E7770B1844D9620B78C4
+
+== aapt2 dump badging ==
+package: name='com.zmxy2.offline' versionCode='2' versionName='1.0.1' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'26'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.INTERNET'
+application-label:'造梦西游2'
+application-icon-160:'res/mipmap/ic_launcher.png'
+application: label='造梦西游2' icon='res/mipmap/ic_launcher.png'
+launchable-activity: name='com.zmxy2.offline.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.hardware.faketouch'
+  uses-feature-not-required: name='android.hardware.gamepad'
+  uses-feature-not-required: name='android.hardware.touchscreen'
+  uses-feature: name='android.hardware.screen.landscape'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160'
+
+== apksigner verify ==
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=ZMXY2 Offline, OU=Game, O=ZMXY2, L=NA, ST=NA, C=CN
+Signer #1 certificate SHA-256 digest: 8cb4c7fde4edd866785cf1bfedcb96f7a96e866094faa44c91f3d627d3e146d8
+Signer #1 certificate SHA-1 digest: 5d511063a59e0f683879a3133b7686dbacd98498
+Signer #1 certificate MD5 digest: d3996e67053d5213841c9801694e59f5
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: b589ea0755087f2c5cb5a4868d6b38d97d0c35d0b25ec22cad463aa234f84d9c
+Signer #1 public key SHA-1 digest: 0d91ec3783200c500ba44569f3f64fc032c65b7b
+Signer #1 public key MD5 digest: 62654abf721b5710ecd1c5c8ebfbd2a4
+
+== zipalign ==
+zipalign exit=0
+build/swf/main_patched.swf SHA256=1F579DE0C2CF1E179B24714D4176B0B334430B70962678645F85FA53A0E1AFFC
+build/swf/main_patched.swf SIZE=2292908
+apk/assets/game/main.swf SHA256=1F579DE0C2CF1E179B24714D4176B0B334430B70962678645F85FA53A0E1AFFC

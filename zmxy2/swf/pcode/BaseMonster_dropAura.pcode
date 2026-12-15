@@ -1,0 +1,309 @@
+getlocal0
+pushscope
+debug 1, "_loc1_", 0, 886
+debug 1, "_loc2_", 1, 895
+debug 1, "_loc3_", 2, 896
+debug 1, "_loc4_", 3, 887
+pushnull
+coerce QName(PackageNamespace("base"),"BaseAura")
+setlocal1
+pushnan
+setlocal 4
+getlocal0
+callpropvoid QName(PackageNamespace(""),"addMedicine"), 0
+getlocal0
+callpropvoid QName(PackageNamespace(""),"fallEquip"), 0
+getlocal0
+callpropvoid QName(PackageNamespace(""),"dropStone"), 0
+getlocal0
+getproperty QName(ProtectedNamespace("base:BaseMonster"),"curAttackTarget")
+not
+iffalse ofs003f
+returnvoid
+ofs003f:
+pushbyte 6
+getlex QName(PackageNamespace(""),"Math")
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushbyte 5
+multiply
+callproperty Multiname("floor",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+add
+convert_i
+setlocal2
+pushbyte 0
+setlocal3
+jump ofs00bf
+ofs005c:
+label
+findpropstrict QName(PackageNamespace("export.aura"),"auraRed")
+getlocal0
+getlocal0
+getproperty QName(ProtectedNamespace("base:BaseMonster"),"curAttackTarget")
+constructprop QName(PackageNamespace("export.aura"),"auraRed"), 2
+coerce QName(PackageNamespace("base"),"BaseAura")
+setlocal1
+getlocal1
+getlocal0
+getproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushdouble 0.5
+subtract
+pushbyte 10
+multiply
+add
+setproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlocal1
+getlocal0
+getproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushdouble 0.5
+subtract
+pushbyte 10
+multiply
+add
+setproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlocal1
+getlocal0
+getproperty QName(ProtectedNamespace("base:BaseMonster"),"protectedParamsObject")
+getproperty Multiname("gxp",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+callpropvoid QName(PackageNamespace(""),"setPower"), 1
+getlex QName(ProtectedNamespace("base:BaseObject"),"gc")
+getproperty QName(PackageNamespace(""),"gameSence")
+getlocal1
+callpropvoid Multiname("addChild",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+getlex QName(ProtectedNamespace("base:BaseObject"),"gc")
+getproperty QName(PackageNamespace(""),"pWorld")
+callproperty QName(PackageNamespace(""),"getAuraArray"), 0
+getlocal1
+callpropvoid Multiname("push",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+inclocal_i 3
+ofs00bf:
+getlocal3
+getlocal2
+iflt ofs005c
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+coerce QName(PackageNamespace(""),"Number")
+setlocal 4
+pushbyte 0
+setlocal2
+getlocal 4
+pushdouble 0.04
+ifnlt ofs00e2
+pushbyte 3
+setlocal2
+jump ofs00fc
+ofs00e2:
+getlocal 4
+pushdouble 0.08
+ifnlt ofs00f1
+pushbyte 2
+setlocal2
+jump ofs00fc
+ofs00f1:
+getlocal 4
+pushdouble 0.12
+ifnlt ofs00fc
+pushbyte 1
+setlocal2
+ofs00fc:
+pushbyte 0
+setlocal3
+jump ofs015a
+ofs0103:
+label
+findpropstrict QName(PackageNamespace("export.aura"),"auraGreen")
+getlocal0
+getlocal0
+getproperty QName(ProtectedNamespace("base:BaseMonster"),"curAttackTarget")
+constructprop QName(PackageNamespace("export.aura"),"auraGreen"), 2
+coerce QName(PackageNamespace("base"),"BaseAura")
+setlocal1
+getlocal1
+getlocal0
+getproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushdouble 0.5
+subtract
+pushbyte 20
+multiply
+add
+setproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlocal1
+getlocal0
+getproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushdouble 0.5
+subtract
+pushbyte 20
+multiply
+add
+setproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(ProtectedNamespace("base:BaseObject"),"gc")
+getproperty QName(PackageNamespace(""),"gameSence")
+getlocal1
+callpropvoid Multiname("addChild",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+getlex QName(ProtectedNamespace("base:BaseObject"),"gc")
+getproperty QName(PackageNamespace(""),"pWorld")
+callproperty QName(PackageNamespace(""),"getAuraArray"), 0
+getlocal1
+callpropvoid Multiname("push",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+inclocal_i 3
+ofs015a:
+getlocal3
+getlocal2
+iflt ofs0103
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+coerce QName(PackageNamespace(""),"Number")
+setlocal 4
+pushbyte 0
+setlocal2
+getlocal 4
+pushdouble 0.04
+ifnlt ofs017d
+pushbyte 6
+setlocal2
+jump ofs0197
+ofs017d:
+getlocal 4
+pushdouble 0.08
+ifnlt ofs018c
+pushbyte 4
+setlocal2
+jump ofs0197
+ofs018c:
+getlocal 4
+pushdouble 0.12
+ifnlt ofs0197
+pushbyte 2
+setlocal2
+ofs0197:
+pushbyte 0
+setlocal3
+jump ofs01f5
+ofs019e:
+label
+findpropstrict QName(PackageNamespace("export.aura"),"auraBlue")
+getlocal0
+getlocal0
+getproperty QName(ProtectedNamespace("base:BaseMonster"),"curAttackTarget")
+constructprop QName(PackageNamespace("export.aura"),"auraBlue"), 2
+coerce QName(PackageNamespace("base"),"BaseAura")
+setlocal1
+getlocal1
+getlocal0
+getproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushdouble 0.5
+subtract
+pushbyte 30
+multiply
+add
+setproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlocal1
+getlocal0
+getproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushdouble 0.5
+subtract
+pushbyte 30
+multiply
+add
+setproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(ProtectedNamespace("base:BaseObject"),"gc")
+getproperty QName(PackageNamespace(""),"gameSence")
+getlocal1
+callpropvoid Multiname("addChild",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+getlex QName(ProtectedNamespace("base:BaseObject"),"gc")
+getproperty QName(PackageNamespace(""),"pWorld")
+callproperty QName(PackageNamespace(""),"getAuraArray"), 0
+getlocal1
+callpropvoid Multiname("push",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+inclocal_i 3
+ofs01f5:
+getlocal3
+getlocal2
+iflt ofs019e
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+coerce QName(PackageNamespace(""),"Number")
+setlocal 4
+pushbyte 0
+setlocal2
+getlocal 4
+pushdouble 0.04
+ifnlt ofs0218
+pushbyte 6
+setlocal2
+jump ofs0232
+ofs0218:
+getlocal 4
+pushdouble 0.08
+ifnlt ofs0227
+pushbyte 4
+setlocal2
+jump ofs0232
+ofs0227:
+getlocal 4
+pushdouble 0.12
+ifnlt ofs0232
+pushbyte 2
+setlocal2
+ofs0232:
+pushbyte 0
+setlocal3
+jump ofs0290
+ofs0239:
+label
+findpropstrict QName(PackageNamespace("export.aura"),"auraWhile")
+getlocal0
+getlocal0
+getproperty QName(ProtectedNamespace("base:BaseMonster"),"curAttackTarget")
+constructprop QName(PackageNamespace("export.aura"),"auraWhile"), 2
+coerce QName(PackageNamespace("base"),"BaseAura")
+setlocal1
+getlocal1
+getlocal0
+getproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushdouble 0.5
+subtract
+pushbyte 40
+multiply
+add
+setproperty Multiname("x",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlocal1
+getlocal0
+getproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(PackageNamespace(""),"Math")
+callproperty Multiname("random",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 0
+pushdouble 0.5
+subtract
+pushbyte 40
+multiply
+add
+setproperty Multiname("y",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")])
+getlex QName(ProtectedNamespace("base:BaseObject"),"gc")
+getproperty QName(PackageNamespace(""),"gameSence")
+getlocal1
+callpropvoid Multiname("addChild",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+getlex QName(ProtectedNamespace("base:BaseObject"),"gc")
+getproperty QName(PackageNamespace(""),"pWorld")
+callproperty QName(PackageNamespace(""),"getAuraArray"), 0
+getlocal1
+callpropvoid Multiname("push",[PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("base"),PackageInternalNs("base"),PackageNamespace("com.greensock"),PackageNamespace("event"),PackageNamespace("export.aura"),PackageNamespace("export.cure"),PackageNamespace("export.hero"),PackageNamespace("export.monster"),PackageNamespace("flash.display"),PackageNamespace("flash.filters"),PackageNamespace("flash.geom"),PackageNamespace("manager"),PackageNamespace("my"),PackageNamespace("user"),StaticProtectedNs("base:BaseObject"),StaticProtectedNs("flash.display:MovieClip"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),PrivateNamespace("base:BaseMonster"),ProtectedNamespace("base:BaseMonster"),StaticProtectedNs("base:BaseMonster"),PrivateNamespace("BaseMonster.as$196")]), 1
+inclocal_i 3
+ofs0290:
+getlocal3
+getlocal2
+iflt ofs0239
+returnvoid
