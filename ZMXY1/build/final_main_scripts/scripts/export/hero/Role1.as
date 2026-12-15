@@ -591,6 +591,7 @@ package export.hero
       
       override public function getRealPower(param1:String) : int
       {
+         var _loc3_:Number = 0;
          if(gc.isYourFather)
          {
             return 999999;
@@ -607,24 +608,33 @@ package export.hero
             case "hit3":
             case "hit4":
             case "hit5":
-               return this.roleProperies.getPower() * _loc2_;
+               _loc3_ = this.roleProperies.getPower() * _loc2_;
+               break;
             case "hit6":
-               return Math.round(this.roleProperies.getPower() * 0.5) * _loc2_;
+               _loc3_ = Math.round(this.roleProperies.getPower() * 0.5) * _loc2_;
+               break;
             case "hit7":
-               return 100 * _loc2_;
+               _loc3_ = 100 * _loc2_;
+               break;
             case "hit8":
-               return this.roleProperies.getPower() * 2 * _loc2_;
+               _loc3_ = this.roleProperies.getPower() * 2 * _loc2_;
+               break;
             case "hit9":
-               return Math.round(this.roleProperies.getPower() * 1.2) * _loc2_;
+               _loc3_ = Math.round(this.roleProperies.getPower() * 1.2) * _loc2_;
+               break;
             case "hit10-1":
-               return Math.round(this.roleProperies.getPower()) * _loc2_;
+               _loc3_ = Math.round(this.roleProperies.getPower()) * _loc2_;
+               break;
             case "hit10-2":
-               return Math.round(this.roleProperies.getPower()) * 3 * _loc2_;
+               _loc3_ = Math.round(this.roleProperies.getPower()) * 3 * _loc2_;
+               break;
             case "hit10-3":
-               return Math.round(this.roleProperies.getPower()) * _loc2_;
+               _loc3_ = Math.round(this.roleProperies.getPower()) * _loc2_;
+               break;
             default:
-               return 0;
+               _loc3_ = 0;
          }
+         return gc.shenmoScalePower(_loc3_);
       }
       
       private function isAttackingButCanAttack() : Boolean

@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$base = 'C:\Users\puxif\Desktop\zmxy'
+$base = $PSScriptRoot
 $apk  = "$base\apk"
 $bt   = 'C:\Android\Sdk\build-tools\34.0.0'
 $aj   = 'C:\Android\Sdk\platforms\android-34\android.jar'

@@ -105,6 +105,7 @@ package export.hero
       override public function getRealPower(param1:String) : int
       {
          var _loc2_:Number = 1;
+         var _loc3_:Number = 0;
          if(this.source.isGXP)
          {
             _loc2_ = 1.5;
@@ -112,12 +113,15 @@ package export.hero
          switch(param1)
          {
             case "hit3":
-               return this.source.roleProperies.getPower() * 0.8 * _loc2_;
+               _loc3_ = this.source.roleProperies.getPower() * 0.8 * _loc2_;
+               break;
             case "hit5":
-               return (this.source.roleProperies.getSMMP() / 8 + 8) * _loc2_;
+               _loc3_ = (this.source.roleProperies.getSMMP() / 8 + 8) * _loc2_;
+               break;
             default:
-               return 0;
+               _loc3_ = 0;
          }
+         return gc.shenmoScalePower(_loc3_);
       }
       
       override public function destroy() : void

@@ -546,6 +546,7 @@ package export.hero
       
       override public function getRealPower(param1:String) : int
       {
+         var _loc3_:Number = 0;
          if(gc.isYourFather)
          {
             return 999999;
@@ -558,20 +559,27 @@ package export.hero
          switch(param1)
          {
             case "hit1":
-               return this.roleProperies.getPower() * _loc2_;
+               _loc3_ = this.roleProperies.getPower() * _loc2_;
+               break;
             case "hit2":
-               return this.roleProperies.getPower() / 5 * _loc2_;
+               _loc3_ = this.roleProperies.getPower() / 5 * _loc2_;
+               break;
             case "hit3":
-               return this.roleProperies.getPower() * 0.8 * _loc2_;
+               _loc3_ = this.roleProperies.getPower() * 0.8 * _loc2_;
+               break;
             case "hit4":
-               return this.roleProperies.getPower() * 2 * _loc2_;
+               _loc3_ = this.roleProperies.getPower() * 2 * _loc2_;
+               break;
             case "hit4-1":
-               return 8 * this.roleProperies.getPower() * _loc2_;
+               _loc3_ = 8 * this.roleProperies.getPower() * _loc2_;
+               break;
             case "hit5":
-               return (this.roleProperies.getSMMP() / 8 + 8) * _loc2_;
+               _loc3_ = (this.roleProperies.getSMMP() / 8 + 8) * _loc2_;
+               break;
             default:
-               return 0;
+               _loc3_ = 0;
          }
+         return gc.shenmoScalePower(_loc3_);
       }
       
       override protected function isCannotMoveWhenAttackOnFloor() : Boolean

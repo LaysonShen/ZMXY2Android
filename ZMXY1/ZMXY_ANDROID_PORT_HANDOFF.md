@@ -4,17 +4,17 @@
 
 ## 1. 当前基线
 
-- 工作目录：`C:\Users\puxif\Desktop\zmxy`
+- Git 仓库根目录：`C:\Users\puxif\Desktop\zmxy`；项目目录：`C:\Users\puxif\Desktop\zmxy\ZMXY1`
 - Android 包名：`com.zmxy.offline`
-- 当前版本：`1.0.13`，versionCode `14`
+- 当前版本：`1.0.14`，versionCode `15`
 - `minSdk 26`，`targetSdk 34`
-- 当前成品：`zmxy-v1.0.13-map-autosave.apk`
-- APK SHA-256：`2BCBA8E9916BC417A9DC9E2E1A4239750153A0FD8D948D88BCC0DA661BA48F97`
+- 当前成品：`zmxy-v1.0.14-combo-shenmo.apk`（并覆盖 `zmxy-offline.apk`）
+- APK SHA-256：`CCC7DFF7A6E414C27169F5F30ED74DA97D5C55CEDAAF637C19B9A6FBF8CD6D31`
 - 当前主 SWF：`apk/assets/game/main.swf`
 - 当前背包 SWF：`apk/assets/game/backpack_v2.swf`
-- 主 SWF SHA-256：`BC2527AE63CC7DA06D40BD6D0F17F5BC19BDB7924863A7E5216FA1E61343C423`
-- 背包 SWF SHA-256：`92DA39AC0D1BE4A0D2D1EEA1CA84EF61CDC83833569D7F4E2686C89DE14B2071`
-- Git 仓库根目录是工作区上一级 `C:\Users\puxif\Desktop\zmxy`；`ZMXY1` 是项目子目录。远程为 `git@github.com:LaysonShen/ZMXY2Android.git`。
+- 主 SWF SHA-256：`2F7FE8292060732B5038D7D8A2B9F375CA838FF25729C99BBE31034212F71933`
+- 背包 SWF SHA-256：`ED97984892FBDB6B0AA46C2BCE66975265F2F52C2A770D1E7481D74C00208455`
+- 远程为 `git@github.com:LaysonShen/ZMXY2Android.git`。
 
 ### 1.1 许可与第三方来源
 
@@ -89,6 +89,7 @@ scale: "showAll",
 letterbox: "on",
 contextMenu: "off",
 backgroundExecutionMode: "main-thread",
+allowScriptAccess: true,
 ```
 
 必须保留：
@@ -99,6 +100,7 @@ backgroundExecutionMode: "main-thread",
 - 画布上限 `MAX_CANVAS_PIXELS = 1600000`，避免高分辨率 WebView 把 Android 渲染线程压死。
 - 不要重新添加 `webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)`；该设置曾导致第二场景严重卡顿/ANR。
 - 不要把调试状态层重新加回 `player.html`。最终界面已删除左上角状态层、右下角日志层、点击坐标打印和日志镜像。
+- `allowScriptAccess` 必须为 `true`，否则 Ruffle 默认禁用 `ExternalInterface`，Android 的“一念神魔”开关无法写入 SWF。
 
 ### CJK 字体坑
 
@@ -243,7 +245,16 @@ Android 不得只发送 Android keycode，必须让 `KeyMap.Key` 生成一致的
 - 必须支持多点触控：左手方向、右手攻击/技能可以同时按。
 - `ControlsView.onTouchEvent` 只消费落在按键命中区的 pointer，其他触摸必须放给 WebView，否则游戏画面和背包会点不到。
 - 编辑模式支持拖动按钮和调整整体大小，布局按屏幕比例保存到 SharedPreferences。
-- 右上角“按键/单人/双人/编辑”是 Android 覆盖层，不是 Flash 内部 HUD。
+- 右上角“按键/单人/双人/一念神魔/编辑”是 Android 覆盖层，不是 Flash 内部 HUD。
+
+### 7.1 一念神魔
+
+- Android 按钮：`MainActivity.buildShenmoButton()`，显示“一念神魔·开/关”，状态写入 `zmxy_settings` 的 `shenmo_enabled`。
+- JS 桥接：`player.html` 的 `window.zmxyShenmo(enabled)` 使用 `document.getElementById("ruffle-player").ruffle().callExternalInterface("zmxySetShenmo", enabled)`；不要直接对 DOM 元素调用 `callExternalInterface`。
+- SWF 注册：`GMain.setupShenmoBridge()` 注册 `zmxySetShenmo` callback，并通过 `zmxyGetShenmo` 拉取 JS 当前状态，兼容页面先加载而 SWF 后初始化的顺序。
+- 伤害：`Config.shenmoScalePower()` 在开关打开时把英雄原始攻击力乘 11；`Role1`、`Role2`、`Role2Shadow` 的 `getRealPower()` 都必须调用它。
+- 吸血：`GMain.onMonsterIsBeat()` 监听现有 `MonsterIsBeat` 事件，按本次伤害为攻击者 `cureHp()` 回血，自动受最大生命值上限约束。
+- 不要为了实现该功能整类替换 `BaseMonster`；该类的 Boss 掉落 `fallEquip` 依赖方法体 p-code 和恢复后的元数据。
 
 ## 8. 背包信息页
 
@@ -297,19 +308,20 @@ Android 不得只发送 Android keycode，必须让 `KeyMap.Key` 生成一致的
 
 ## 9. 一键出售
 
-位置：`BackPack.createSellButton()` / `sellLowQuality()`。
+位置：`BackPack.createSellCombo()` / `createSellMenu()` / `sellQualitySelected()` / `sellByQuality()`。
 
 规则：
 
-- 只出售背包 `zblist` 中品质为 `粗糙`、`普通`、`优秀` 的装备。
+- 背包右下角是“一键出售 ▼”ComboBox，展开后提供 `粗糙`、`普通`、`优秀`、`精良` 四个选项。
+- 点选某一品质后，只出售背包 `zblist` 中该品质的装备，并立即刷新背包和人物信息。
 - 不出售已装备的 `curarray`。
-- 不出售 `精良`、`史诗`、`传说`。
-- 资源 `value` 为 0 时回退为：粗糙 10、普通 20、优秀 40。
+- 菜单向上展开，避免超出 940x590 的游戏区域。
+- 资源 `value` 为 0 时回退为：粗糙 10、普通 20、优秀 40、精良 80。
 - 使用 `this.hero.getPlayer()` 作为实际 `User` 所有者，而不是只信背包里的 `this.player` 引用。
 - 先 `Number(lhValue)`，再累加，避免字符串拼接或 `undefined/NaN`。
 - 同步更新 `lhValue` 和 `myscore`，然后刷新背包列表和人物信息。
 
-当前按钮是程序化 `Sprite` + 粗体 `TextField`，不是外部贴图资产。修改后必须在真机上测试按钮命中区，不要只看 SWF 编辑器。
+ComboBox 是程序化 `Sprite` + 粗体 `TextField`，不是外部贴图资产；修改 `export.pack.BackPack` 时必须同时替换 `main.swf` 和 `backpack_v2.swf`。
 
 ## 10. 掉落和 Boss
 
@@ -349,7 +361,7 @@ Android 不得只发送 Android keycode，必须让 `KeyMap.Key` 生成一致的
 
 ## 11. FFDec 操作
 
-FFDec 路径：`C:\Users\puxif\Desktop\zmxy\ffdec\ffdec.jar`
+FFDec 路径：`C:\Users\puxif\Desktop\zmxy\ZMXY1\ffdec\ffdec.jar`
 
 ### 11.1 替换一个 AS3 类
 
@@ -384,7 +396,7 @@ $cp='ffdec\ffdec.jar;ffdec\lib\*'
 
 ## 12. 构建 APK
 
-构建脚本：`build_apk.ps1`
+构建脚本：`build_apk.ps1`，脚本通过 `$PSScriptRoot` 定位 `ZMXY1`，可在任意当前目录调用。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File build_apk.ps1
@@ -425,8 +437,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build_apk.ps1
 - 杀进程重开，继续游戏能读回进度。
 - 背包详情短按显示资源文本，长按 500ms 显示操作菜单。
 - 切换装备时只剩一个信息面板。
-- 有一个以上低品质装备时，一键出售能卖出并增加总灵魂。
-- 精良以上和已装备物品不被一键出售。
+- 打开背包能看到“一键出售 ▼”，展开后有“粗糙 / 普通 / 优秀 / 精良”四项。
+- 点选对应品质后只卖出该品质未装备物品并增加总灵魂；已装备物品不受影响。
+- 点击右上角“一念神魔·开/关”后，JS 与 SWF 握手值分别为 `1/0`，开关状态可跨重启保存。
+- 开启“一念神魔”后英雄攻击为原伤害 11 倍，造成伤害时按伤害值回血且不超过生命上限。
 - 手柄 A/B/X/Y/LB/RB/LT/RT 分别对应跳/攻/技1/技2/技3/技4/技5/无双。
 - Boss 击杀有装备掉落；普通怪不应被误改成必然掉落。
 
@@ -440,6 +454,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build_apk.ps1
 6. **不要用临时端口做最终存档版本**：固定 `46123`；端口变化会导致旧 localStorage 读不到。
 7. **不要重新启用 WebView 额外硬件层**：会导致高分辨率设备卡顿/ANR。
 8. **不要重新打开状态/日志 DOM 层**：最终 UI 已清理。
+9. **Ruffle 的 ExternalInterface 默认关闭**：`player.html` 必须保留 `allowScriptAccess: true`，并通过 `element.ruffle().callExternalInterface(...)` 调用 SWF callback。
+10. **一念神魔不要改 `BaseMonster` 类**：伤害倍率放在英雄 `getRealPower()`，吸血监听 `MonsterIsBeat`，避免破坏 Boss 掉落 p-code 元数据。
 
 ## 15. 新会话最短执行路径
 

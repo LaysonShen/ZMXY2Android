@@ -65,6 +65,8 @@ package config
       public var isHideDebug:Boolean = true;
       
       public var isYourFather:Boolean = false;
+
+      public var shenmoEnabled:Boolean = false;
       
       public var curBigStage:uint = 1;
       
@@ -172,6 +174,15 @@ package config
       public static function getInstance() : Config
       {
          return instance;
+      }
+
+      public function shenmoScalePower(param1:Number) : int
+      {
+         if(!this.shenmoEnabled || isNaN(param1) || param1 <= 0)
+         {
+            return int(param1);
+         }
+         return int(param1 * 11);
       }
       
       public function initData() : void

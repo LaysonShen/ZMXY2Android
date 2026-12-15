@@ -34,6 +34,7 @@ Thumbs.db
 /*.apk
 !/zmxy-offline.apk
 !/zmxy-v1.0.13-map-autosave.apk
+!/zmxy-v1.0.14-combo-shenmo.apk
 
 # Build tree is mostly local verification artifacts
 /build/*

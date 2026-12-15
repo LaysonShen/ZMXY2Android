@@ -1,6 +1,7 @@
 package
 {
    import PhysicsWorlds.*;
+   import base.*;
    import com.greensock.*;
    import com.hexagonstar.util.debug.*;
    import config.*;
@@ -12,6 +13,7 @@ package
    import export.shop.*;
    import flash.display.*;
    import flash.events.*;
+   import flash.external.ExternalInterface;
    import flash.net.*;
    import flash.utils.*;
    import loader.*;
@@ -226,7 +228,86 @@ package
          this.gc.eventManger.addEventListener("ShowOpenAnimationOver",this.showOpenAnimationOver);
          this.gc.eventManger.addEventListener("showAboutUs",this.showAboutUs);
          this.gc.eventManger.addEventListener("GameHelp",this.gameHelp);
+         this.gc.eventManger.addEventListener("MonsterIsBeat",this.onMonsterIsBeat);
          this.gc.stage = this.stage;
+         this.setupShenmoBridge();
+      }
+
+      private function setupShenmoBridge() : void
+      {
+         var initialState:* = null;
+         try
+         {
+            ExternalInterface.addCallback("zmxySetShenmo",this.setShenmoFromJs);
+            initialState = ExternalInterface.call("zmxyGetShenmo");
+            this.applyShenmoState(initialState);
+            try
+            {
+               ExternalInterface.call("zmxyShenmoAck",this.gc.shenmoEnabled ? "1" : "0");
+            }
+            catch(ackError:*)
+            {
+            }
+         }
+         catch(e:*)
+         {
+         }
+      }
+
+      private function setShenmoFromJs(param1:*) : String
+      {
+         this.applyShenmoState(param1);
+         try
+         {
+            ExternalInterface.call("zmxyShenmoAck",this.gc.shenmoEnabled ? "1" : "0");
+         }
+         catch(e:*)
+         {
+         }
+         return this.gc.shenmoEnabled ? "1" : "0";
+      }
+
+      private function applyShenmoState(param1:*) : void
+      {
+         this.gc.shenmoEnabled = param1 === true || param1 === 1 || param1 === "1" || param1 === "true";
+      }
+
+      private function onMonsterIsBeat(param1:CommonEvent) : void
+      {
+         var data:Array = null;
+         var hero:BaseHero = null;
+         var damage:int = 0;
+         var currentHp:Number = NaN;
+         var maxHp:Number = NaN;
+         var missingHp:Number = NaN;
+         var heal:int = 0;
+         if(!this.gc.shenmoEnabled || !param1 || !(param1.data is Array))
+         {
+            return;
+         }
+         data = param1.data as Array;
+         if(data.length < 2)
+         {
+            return;
+         }
+         hero = data[1] as BaseHero;
+         damage = int(data[0]);
+         if(!hero || damage <= 0 || hero.isDead())
+         {
+            return;
+         }
+         currentHp = Number(hero.roleProperies.getHHP());
+         maxHp = Number(hero.roleProperies.getSHHP());
+         missingHp = maxHp - currentHp;
+         if(isNaN(currentHp) || isNaN(maxHp) || missingHp <= 0)
+         {
+            return;
+         }
+         heal = int(Math.min(damage,Math.ceil(missingHp)));
+         if(heal > 0)
+         {
+            hero.cureHp(heal);
+         }
       }
       
       private function removed(param1:*) : void
@@ -244,6 +325,7 @@ package
          this.gc.eventManger.removeEventListener("ShowOpenAnimationOver",this.showOpenAnimationOver);
          this.gc.eventManger.removeEventListener("showAboutUs",this.showAboutUs);
          this.gc.eventManger.removeEventListener("GameHelp",this.gameHelp);
+         this.gc.eventManger.removeEventListener("MonsterIsBeat",this.onMonsterIsBeat);
       }
       
       private function onGetServerTimeHandler(param1:DataEvent) : void

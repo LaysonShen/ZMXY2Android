@@ -3,6 +3,7 @@ package com.zmxy.offline;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.hardware.input.InputManager;
 import android.graphics.Color;
 import android.os.Build;
@@ -44,6 +45,8 @@ import java.util.Locale;
 public final class MainActivity extends Activity {
 
     private static final String TAG = "ZMXY";
+    private static final String PREFS_NAME = "zmxy_settings";
+    private static final String PREF_SHENMO = "shenmo_enabled";
 
     private WebView webView;
     private ControlsView controls;
@@ -53,9 +56,11 @@ public final class MainActivity extends Activity {
 
     private Button toggleControls;
     private Button toggleMode;
+    private Button toggleShenmo;
     private Button toggleEdit;
     private LinearLayout editPanel;
     private android.widget.SeekBar sizeSeek;
+    private boolean shenmoEnabled;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +74,8 @@ public final class MainActivity extends Activity {
         controls.setLayoutParams(new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         root.addView(controls);
+        shenmoEnabled = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+                .getBoolean(PREF_SHENMO, false);
         addTopButtons(root);
         setContentView(root);
 
@@ -158,6 +165,7 @@ public final class MainActivity extends Activity {
                         Log.i(TAG, "geom: " + value);
                     }
                 });
+                applyShenmoState();
             }
 
             @Override
@@ -217,6 +225,7 @@ public final class MainActivity extends Activity {
         });
         bar.addView(toggleControls);
         bar.addView(toggleMode);
+        bar.addView(buildShenmoButton());
         bar.addView(buildEditButton());
         bar.addView(buildEditPanel());
         root.addView(bar);
@@ -258,6 +267,57 @@ public final class MainActivity extends Activity {
         lp.topMargin = gap;
         b.setLayoutParams(lp);
         return b;
+    }
+
+    /** "一念神魔" toggles the persisted damage/lifesteal bonus. */
+    private Button buildShenmoButton() {
+        toggleShenmo = smallButton("");
+        toggleShenmo.setTextSize(12f);
+        applyShenmoButtonState();
+        toggleShenmo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                shenmoEnabled = !shenmoEnabled;
+                SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+                prefs.edit().putBoolean(PREF_SHENMO, shenmoEnabled).apply();
+                applyShenmoButtonState();
+                applyShenmoState();
+                Toast.makeText(MainActivity.this,
+                        shenmoEnabled
+                                ? "一念神魔已开启：伤害加成 1000%，吸血 100%"
+                                : "一念神魔已关闭",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+        return toggleShenmo;
+    }
+
+    private void applyShenmoButtonState() {
+        if (toggleShenmo == null) {
+            return;
+        }
+        toggleShenmo.setText(shenmoEnabled ? "一念神魔·开" : "一念神魔·关");
+        toggleShenmo.setAlpha(shenmoEnabled ? 1f : 0.65f);
+        toggleShenmo.setBackgroundColor(shenmoEnabled ? 0xAA8A1E1E : 0x88000000);
+    }
+
+    private void applyShenmoState() {
+        if (webView == null) {
+            return;
+        }
+        final boolean enabled = shenmoEnabled;
+        final String js = "if (window.zmxyShenmo) window.zmxyShenmo("
+                + (enabled ? "true" : "false") + ");";
+        mainHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    webView.evaluateJavascript(js, null);
+                } catch (Exception e) {
+                    Log.w(TAG, "applyShenmoState failed: " + e);
+                }
+            }
+        });
     }
 
     /** "编辑" toggles the layout editor: buttons become draggable. */

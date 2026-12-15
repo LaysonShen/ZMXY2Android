@@ -19,6 +19,8 @@ package export.pack
       private var gzSprite:Sprite;
 
       private var sellButton:Sprite;
+
+      private var sellMenu:Sprite;
       
       public var btn_dj:SimpleButton;
       
@@ -144,7 +146,7 @@ package export.pack
          this.btn_dj.addEventListener(MouseEvent.CLICK,this.selectType);
          this.btn_zb.addEventListener(MouseEvent.CLICK,this.selectType);
          this.btn_close.addEventListener(MouseEvent.CLICK,this.close);
-         this.createSellButton();
+         this.createSellCombo();
          this.btn_zb.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
          MainGame.getInstance().stopGame();
          this.gc.eventManger.addEventListener("refreshZhangong",this.refreshZhangong);
@@ -157,18 +159,27 @@ package export.pack
          this.btn_close.removeEventListener(MouseEvent.CLICK,this.close);
          if(this.sellButton)
          {
-            this.sellButton.removeEventListener(MouseEvent.CLICK,this.sellLowQuality);
+            this.sellButton.removeEventListener(MouseEvent.CLICK,this.toggleSellMenu);
             if(this.sellButton.parent)
             {
                this.sellButton.parent.removeChild(this.sellButton);
             }
             this.sellButton = null;
          }
+         if(this.sellMenu)
+         {
+            if(this.sellMenu.parent)
+            {
+               this.sellMenu.parent.removeChild(this.sellMenu);
+            }
+            this.sellMenu = null;
+         }
          this.gc.eventManger.removeEventListener("refreshZhangong",this.refreshZhangong);
       }
       
       private function selectType(param1:MouseEvent) : void
       {
+         this.closeSellMenu();
          if(this.gzSprite && contains(this.gzSprite))
          {
             this.removeChild(this.gzSprite);
@@ -186,13 +197,10 @@ package export.pack
             case "btn_zb":
                this.drawgz(this.player.zblist,false);
          }
-         if(this.sellButton && this.sellButton.parent == this)
-         {
-            this.setChildIndex(this.sellButton,this.numChildren - 1);
-         }
+         this.bringSellUiToFront();
       }
 
-      private function createSellButton() : void
+      private function createSellCombo() : void
       {
          var format:TextFormat;
          var label:TextField;
@@ -201,7 +209,7 @@ package export.pack
             return;
          }
          this.sellButton = new Sprite();
-         this.sellButton.name = "oneKeySell";
+         this.sellButton.name = "oneKeySellCombo";
          this.sellButton.buttonMode = true;
          this.sellButton.mouseChildren = false;
          this.sellButton.graphics.lineStyle(1,0xD8B35A);
@@ -224,14 +232,123 @@ package export.pack
          label.text = "一键出售";
          label.setTextFormat(format);
          this.sellButton.addChild(label);
+         this.sellButton.graphics.lineStyle(1,0xD8B35A);
+         this.sellButton.graphics.beginFill(0xD8B35A,1);
+         this.sellButton.graphics.moveTo(113,14);
+         this.sellButton.graphics.lineTo(123,14);
+         this.sellButton.graphics.lineTo(118,20);
+         this.sellButton.graphics.lineTo(113,14);
+         this.sellButton.graphics.endFill();
          this.sellButton.x = 748;
          this.sellButton.y = 520;
-         this.sellButton.addEventListener(MouseEvent.CLICK,this.sellLowQuality);
+         this.sellButton.addEventListener(MouseEvent.CLICK,this.toggleSellMenu);
          this.addChild(this.sellButton);
       }
 
-      private function sellLowQuality(param1:MouseEvent) : void
+      private function createSellMenu() : void
       {
+         var qualities:Array = ["粗糙","普通","优秀","精良"];
+         var colors:Array = [0xCCCCCC,0xFFFFFF,0x66FF66,0x66A8FF];
+         var rowHeight:uint = 28;
+         var row:Sprite = null;
+         var format:TextFormat = null;
+         var label:TextField = null;
+         var i:uint = 0;
+         this.sellMenu = new Sprite();
+         this.sellMenu.name = "oneKeySellMenu";
+         this.sellMenu.graphics.lineStyle(1,0xD8B35A);
+         this.sellMenu.graphics.beginFill(0x241414,0.98);
+         this.sellMenu.graphics.drawRect(0,0,132,rowHeight * qualities.length);
+         this.sellMenu.graphics.endFill();
+         while(i < qualities.length)
+         {
+            row = new Sprite();
+            row.name = "sellQuality:" + qualities[i];
+            row.buttonMode = true;
+            row.mouseChildren = false;
+            row.graphics.beginFill(i % 2 == 0 ? 0x3A2020 : 0x2E1818,0.98);
+            row.graphics.drawRect(1,1,130,rowHeight - 2);
+            row.graphics.endFill();
+            row.y = i * rowHeight;
+            format = new TextFormat();
+            format.font = "_sans";
+            format.color = colors[i];
+            format.size = 14;
+            format.bold = true;
+            format.align = "center";
+            label = new TextField();
+            label.selectable = false;
+            label.mouseEnabled = false;
+            label.embedFonts = false;
+            label.width = 132;
+            label.height = 22;
+            label.y = 4;
+            label.text = qualities[i];
+            label.setTextFormat(format);
+            row.addChild(label);
+            row.addEventListener(MouseEvent.CLICK,this.sellQualitySelected);
+            this.sellMenu.addChild(row);
+            i++;
+         }
+         this.sellMenu.x = 748;
+         this.sellMenu.y = 520 - rowHeight * qualities.length - 2;
+         this.addChild(this.sellMenu);
+         this.bringSellUiToFront();
+      }
+
+      private function toggleSellMenu(param1:MouseEvent) : void
+      {
+         if(this.sellMenu)
+         {
+            this.closeSellMenu();
+            return;
+         }
+         this.createSellMenu();
+      }
+
+      private function closeSellMenu() : void
+      {
+         if(this.sellMenu)
+         {
+            if(this.sellMenu.parent)
+            {
+               this.sellMenu.parent.removeChild(this.sellMenu);
+            }
+            this.sellMenu = null;
+         }
+      }
+
+      private function bringSellUiToFront() : void
+      {
+         if(this.sellMenu && this.sellMenu.parent == this)
+         {
+            this.setChildIndex(this.sellMenu,this.numChildren - 1);
+         }
+         if(this.sellButton && this.sellButton.parent == this)
+         {
+            this.setChildIndex(this.sellButton,this.numChildren - 1);
+         }
+      }
+
+      private function sellQualitySelected(param1:MouseEvent) : void
+      {
+         var prefix:String = "sellQuality:";
+         var fullName:String = String(param1.currentTarget.name);
+         var quality:String = "";
+         if(fullName.indexOf(prefix) == 0)
+         {
+            quality = fullName.substr(prefix.length);
+         }
+         this.closeSellMenu();
+         if(quality != "")
+         {
+            this.sellByQuality(quality);
+         }
+      }
+
+      private function sellByQuality(param1:String) : void
+      {
+         var targetQuality:String = this.normalizeQuality(param1);
          var count:uint = 0;
          var total:uint = 0;
          var owner:User = this.hero != null ? this.hero.getPlayer() : this.player;
@@ -241,7 +358,7 @@ package export.pack
          while(i >= 0)
          {
             item = owner.zblist[i];
-            if(item is MyEquipObj && this.isLowQuality(MyEquipObj(item).quality))
+            if(item is MyEquipObj && this.normalizeQuality(MyEquipObj(item).quality) == targetQuality)
             {
                itemValue = uint(MyEquipObj(item).value);
                if(itemValue == 0)
@@ -256,7 +373,7 @@ package export.pack
          }
          if(count == 0)
          {
-            this.gc.showFloatTip("没有可出售的低品质装备");
+            this.gc.showFloatTip("没有可出售的" + targetQuality + "装备");
             return;
          }
          owner.protectedObject = AUtils.clone(owner.protectedObject);
@@ -278,18 +395,21 @@ package export.pack
          this.gc.showFloatTip("已出售 " + count + " 件，获得 " + total + " 灵魂");
       }
 
-      private function isLowQuality(param1:String) : Boolean
+      private function normalizeQuality(param1:String) : String
       {
-         var value:String = String(param1).split(" ").join("");
-         return value == "粗糙" || value == "普通" || value == "优秀";
+         return String(param1).split(" ").join("");
       }
 
       private function qualitySoulValue(param1:String) : uint
       {
-         var value:String = String(param1).split(" ").join("");
+         var value:String = this.normalizeQuality(param1);
          if(value == "优秀")
          {
             return 40;
+         }
+         if(value == "精良")
+         {
+            return 80;
          }
          if(value == "普通")
          {

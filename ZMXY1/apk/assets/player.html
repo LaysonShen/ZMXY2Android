@@ -93,6 +93,30 @@
     }
   };
 
+  window.__zmxyShenmo = false;
+  window.__zmxyShenmoAck = "";
+  window.zmxyGetShenmo = function () {
+    return window.__zmxyShenmo ? "1" : "0";
+  };
+  window.zmxyShenmoAck = function (value) {
+    window.__zmxyShenmoAck = String(value);
+  };
+  window.zmxyShenmo = function (enabled) {
+    var on = enabled === true || enabled === 1 || enabled === "1" || enabled === "true";
+    window.__zmxyShenmo = on;
+    try {
+      var element = document.getElementById("ruffle-player");
+      var api = element && typeof element.ruffle === "function" ? element.ruffle() : element;
+      if (api && typeof api.callExternalInterface === "function") {
+        api.callExternalInterface("zmxySetShenmo", on);
+        return true;
+      }
+    } catch (e) {
+      /* callback may not be registered yet; SWF pulls zmxyGetShenmo on load */
+    }
+    return false;
+  };
+
   // ---- ruffle configuration ------------------------------------------------
   var config = {
     autoplay: "on",
@@ -114,6 +138,7 @@
     polyfills: true,
     openUrlMode: "deny",
     allowNetworking: "all",
+    allowScriptAccess: true,
     gamepadButtonMapping: {},
     backgroundExecutionMode: "main-thread",
     maxExecutionDuration: 30,
